@@ -92,7 +92,7 @@ function iniciarApp() {
         abrirModalAviso(
             "Seus lançamentos ficam salvos apenas na memória deste aparelho e navegador.\n\n" +
             "Para abrir em outro dispositivo ou não perder seus dados, faça sempre o Backup em Configurações.\n\n" +
-            "Você pode consultar o passo a passo completo a qualquer momento no botão ? lá em cima!",
+            "Você pode consultar o passo a passo completo a qualquer momento no botão (?) lá em cima!",
             "👋 Bem-vindo ao Controle Financeiro"
         );
     }
