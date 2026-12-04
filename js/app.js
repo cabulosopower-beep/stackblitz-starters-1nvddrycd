@@ -54,7 +54,7 @@ function exibirTela(id, botao = null) {
             telaDetalheMeta: 3,
             telaConfiguracoes: 4,
             telaCategorias: 4,
-            telaFormasPagamento: 4
+            telaFormasPagamento: 4,
             telaAjuda: 4
         };
 
