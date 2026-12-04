@@ -55,6 +55,7 @@ function exibirTela(id, botao = null) {
             telaConfiguracoes: 4,
             telaCategorias: 4,
             telaFormasPagamento: 4
+            telaAjuda: 4
         };
 
         const indice = mapa[id];
@@ -85,6 +86,17 @@ function iniciarApp() {
     atualizarInicio();
     atualizarResumoInteligente();
     renderizar();
+
+    if (!localStorage.getItem("viu_aviso_dados")) {
+        localStorage.setItem("viu_aviso_dados", "sim");
+        abrirModalAviso(
+            "Seus lançamentos ficam salvos apenas na memória deste aparelho e navegador.\n\n" +
+            "Para abrir em outro dispositivo ou não perder seus dados, faça sempre o Backup em Configurações.\n\n" +
+            "Você pode consultar o passo a passo completo a qualquer momento no botão ? lá em cima!",
+            "👋 Bem-vindo ao Controle Financeiro"
+        );
+    }
+    
 }
 
 iniciarApp();

@@ -33,6 +33,7 @@ function atualizarInicio() {
     let receitas = 0;
     let despesas = 0;
     let pendentes = 0;
+    let quantidadeMes = 0;
     let receitasAnterior = 0;
     let despesasAnterior = 0;
 
@@ -63,16 +64,14 @@ function atualizarInicio() {
         mesAtualInicio.innerHTML = "📅 " + nomeMes;
     }
 
-    if (quantidadeInicio) {
-        quantidadeInicio.innerHTML = "📝 Lançamentos: " + dados.length;
-    }
-
     dados.forEach(item => {
         const data = new Date(item.data);
         const mes = data.getMonth();
         const ano = data.getFullYear();
 
         if (mes === numeroMes && ano === anoAtual) {
+            quantidadeMes++;
+
             if (item.tipo === "receita") {
                 receitas += Number(item.valor);
             }
@@ -93,6 +92,10 @@ function atualizarInicio() {
             }
         }
     });
+
+    if (quantidadeInicio) {
+        quantidadeInicio.innerHTML = "📝 Lançamentos: " + quantidadeMes;
+    }
 
     const mesAnteriorComparativo = document.getElementById("mesAnteriorComparativo");
     const mesAtualComparativo = document.getElementById("mesAtualComparativo");

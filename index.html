@@ -20,7 +20,13 @@
       <body>
 
         <div class="topoApp">
-          <h1>💰 Controle Financeiro</h1>
+          <button
+            type="button"
+            class="btnAjudaTopo"
+            onclick="mostrarTela('telaAjuda')"
+            aria-label="Como usar o app"
+            title="Como usar o app"
+          >?</button><h1>💰 Controle Financeiro</h1>
           <button
             type="button"
             id="btnPrivacidade"
@@ -509,6 +515,10 @@
 
     <div class="card">
 
+      <button class="itemConfig" onclick="mostrarTela('telaAjuda')">
+        <span>❓ Como usar o app e Backup</span>
+        <span>›</span>
+      </button>
   
       <div class="listaConfig">
   
@@ -637,6 +647,65 @@
   </div>
 
   <div id="listaFormasPagamento"></div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- GUIA DE USO / AJUDA -->
+<!-- ========================================= -->
+
+<section id="telaAjuda" class="tela">
+
+  <div class="card">
+    <button
+      class="btnVoltarMeta"
+      onclick="mostrarTela('telaConfiguracoes')">
+      ← Voltar para configurações
+    </button>
+
+    <h3>❓ Como usar o app</h3>
+    <p class="textoAjuda">
+      Veja abaixo informações importantes sobre onde seus dados ficam guardados e como aproveitar todos os recursos.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>🔒 Onde meus dados ficam salvos?</h3>
+    <p class="textoAjuda">
+      Todas as suas informações (lançamentos, metas, categorias e formas de pagamento) ficam salvas <strong>somente na memória deste aparelho e navegador</strong>.
+    </p>
+    <p class="textoAjuda" style="margin-top:10px;">
+      Por isso, se você abrir o link em outro celular, outro navegador ou apagar os dados do navegador, os registros não aparecem lá automaticamente — para transferir, use o Backup abaixo.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>💾 Como passar os dados para outro celular ou PC</h3>
+    <ol class="listaPassosAjuda">
+      <li>No aparelho atual, vá em <strong>Configurações &gt; 💾 Fazer Backup</strong> para baixar o arquivo <code>.json</code>.</li>
+      <li>Envie esse arquivo para o outro aparelho (por WhatsApp, e-mail ou Google Drive).</li>
+      <li>No outro aparelho, abra o app, vá em <strong>Configurações &gt; 📂 Restaurar Backup</strong> e escolha o arquivo enviado.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>📲 Como instalar na tela inicial</h3>
+    <ul class="listaPassosAjuda">
+      <li><strong>Android (Chrome):</strong> toque nos <strong>3 pontinhos (⋮)</strong> lá em cima &gt; <em>"Instalar aplicativo"</em> ou <em>"Adicionar à tela inicial"</em>.</li>
+      <li><strong>iPhone (Safari):</strong> toque no ícone de <strong>Compartilhar</strong> &gt; <em>"Adicionar à Tela de Início"</em>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>💡 Dicas rápidas</h3>
+    <ul class="listaPassosAjuda">
+      <li><strong>Calculadora no Valor:</strong> ao tocar no campo Valor, você pode fazer contas (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) antes de salvar.</li>
+      <li><strong>Parcelado x Recorrente:</strong> use <em>Parcelado</em> para compras em X vezes e <em>Recorrente</em> para contas fixas mensais.</li>
+      <li><strong>Teto de gastos:</strong> em <em>Configurações &gt; Categorias</em>, você pode definir um limite mensal opcional com alerta verde, amarelo ou vermelho no Início.</li>
+      <li><strong>Filtro rápido:</strong> no <em>Início</em>, toque em qualquer categoria ou pagamento para abrir os lançamentos dela em Transações.</li>
+      <li><strong>Privacidade e Planilha:</strong> use o olhinho <code>👁️</code> no topo para esconder os valores em público, e exporte para Excel em <em>Configurações &gt; Exportar Planilha</em>.</li>
+    </ul>
+  </div>
 
 </section>
 
