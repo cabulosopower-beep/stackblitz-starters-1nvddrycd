@@ -65,6 +65,19 @@ function renderizarMetas() {
     const metas = carregarMetas();
     lista.innerHTML = "";
 
+    const resumoTotal = document.getElementById("resumoTotalMetas");
+    if (resumoTotal) {
+        if (metas.length === 0) {
+            resumoTotal.innerHTML = "";
+        } else {
+            const totalGuardado = metas.reduce((soma, meta) => {
+                const atualMeta = meta.aportes.reduce((t, a) => t + Number(a.valor), 0);
+                return soma + atualMeta;
+            }, 0);
+            resumoTotal.innerHTML = `💰 Total guardado em ${metas.length} meta(s): <strong>R$ ${moeda(totalGuardado)}</strong>`;
+        }
+    }
+
     if (metas.length === 0) {
         lista.innerHTML = `
           <div class="card">
@@ -272,6 +285,66 @@ async function excluirMetaAtual() {
     salvarMetas(metas);
     metaAtualId = null;
 
-    mostrarTela("telaMetas");
+    voltarPara("telaMetas");
+    renderizarMetas();
+}
+
+async function editarMetaAtual() {
+    const meta = encontrarMeta(metaAtualId);
+    if (!meta) return;
+
+    const resposta = await abrirModalFormulario({
+        titulo: "✏️ Editar meta",
+        campos: [
+            {
+                id: "nome",
+                label: "Nome da meta",
+                valorInicial: meta.nome,
+                maxLength: LIMITES_TEXTO.meta
+            },
+            {
+                id: "valor",
+                label: "Valor que deseja atingir (R$)",
+                valorInicial: moeda(meta.valorMeta),
+                inputmode: "decimal"
+            }
+        ],
+        textoConfirmar: "Atualizar"
+    });
+
+    if (!resposta) return;
+
+    const nome = resposta.nome;
+    if (!nome || !nome.trim()) {
+        abrirModalAviso("Digite o nome da meta.");
+        return;
+    }
+
+    const valorTexto = resposta.valor;
+    if (!valorTexto) {
+        abrirModalAviso("Digite o valor da meta.");
+        return;
+    }
+
+    const valorMeta = Number(
+        valorTexto.replace(/\./g, "").replace(",", ".")
+    );
+
+    if (!valorMeta || valorMeta <= 0) {
+        abrirModalAviso("Digite um valor de meta válido.");
+        return;
+    }
+
+    const metas = carregarMetas();
+    const alvo = metas.find(item => String(item.id) === String(metaAtualId));
+    if (!alvo) return;
+
+    alvo.nome = nome.trim();
+    alvo.valorMeta = valorMeta;
+
+    salvarMetas(metas);
+
+    document.getElementById("tituloMetaDetalhe").innerText = "🎯 " + alvo.nome;
+    renderizarDetalheMeta();
     renderizarMetas();
 }

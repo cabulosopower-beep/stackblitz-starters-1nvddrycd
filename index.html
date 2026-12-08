@@ -22,11 +22,13 @@
         <div class="topoApp">
           <button
             type="button"
+            id="btnTopoEsquerdo"
             class="btnAjudaTopo"
-            onclick="mostrarTela('telaAjuda')"
             aria-label="Como usar o app"
             title="Como usar o app"
-          >?</button><h1>💰 Controle Financeiro</h1>
+          >?</button>
+
+          <h1>💰 Controle Financeiro</h1>
           <button
             type="button"
             id="btnPrivacidade"
@@ -69,6 +71,7 @@
           <div class="inicioCartao inicioReceitas" id="receitasInicio">Receitas: R$ 0,00</div>
           <div class="inicioCartao inicioDespesas" id="despesasInicio">Despesas: R$ 0,00</div>
           <div class="inicioCartao inicioPendencias" id="pendenciasInicio">Pendentes do mês: R$ 0,00</div>
+          <div class="inicioCartao inicioAReceber" id="aReceberInicio" style="display:none;">⏳ A receber no mês: R$ 0,00</div>
         </div>
 
         
@@ -305,7 +308,11 @@
         <div id="totalPendenteMes" class="resumo resumoPendencias">
             ⚠️ Pendentes: R$ 0,00
         </div>
-    
+        
+        <div id="totalAReceberMes" class="resumo resumoAReceber" style="display:none;">
+          ⏳ A receber: R$ 0,00
+      </div>
+
     </div>
 
 
@@ -415,6 +422,8 @@
 
     </button>
 
+    <div id="resumoTotalMetas" class="resumoTotalMetas"></div>
+
   </div>
 
   <div id="listaMetas"></div>
@@ -429,19 +438,16 @@
 
   <div class="card">
 
-    <button
-      class="btnVoltarMeta"
-      onclick="mostrarTela('telaMetas')">
-
-      ← Voltar para metas
-
-    </button>
 
     <h3 id="tituloMetaDetalhe">
       🎯 Meta
     </h3>
 
     <div id="resumoMetaDetalhe"></div>
+
+    <button type="button" class="btnEditarMeta" onclick="editarMetaAtual()">
+      ✏️ Editar meta
+    </button>
 
   </div>
 
@@ -514,11 +520,6 @@
     
 
     <div class="card">
-
-      <button class="itemConfig" onclick="mostrarTela('telaAjuda')">
-        <span>❓ Como usar o app e Backup</span>
-        <span>›</span>
-      </button>
   
       <div class="listaConfig">
   
@@ -541,16 +542,6 @@
               <span>🌙 Tema Escuro</span>
               <span>›</span>
           </button>
-  
-          <button class="itemConfig" onclick="mostrarTela('telaCategorias')">
-            <span>🏷️ Categorias</span>
-            <span>›</span>
-        </button>
-
-        <button class="itemConfig" onclick="mostrarTela('telaFormasPagamento')">
-          <span>💳 Formas de pagamento</span>
-          <span>›</span>
-        </button>
 
       </div>
   
@@ -596,7 +587,7 @@
 
     <button
       class="btnVoltarMeta"
-      onclick="mostrarTela('telaConfiguracoes')">
+      onclick="voltarPara('telaConfiguracoes')">
 
       ← Voltar para configurações
 
@@ -628,7 +619,7 @@
 
     <button
       class="btnVoltarMeta"
-      onclick="mostrarTela('telaConfiguracoes')">
+      onclick="voltarPara('telaConfiguracoes')">
 
       ← Voltar para configurações
 
@@ -659,7 +650,7 @@
   <div class="card">
     <button
       class="btnVoltarMeta"
-      onclick="mostrarTela('telaConfiguracoes')">
+      onclick="voltarPara('telaConfiguracoes')">
       ← Voltar para configurações
     </button>
 

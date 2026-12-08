@@ -135,6 +135,7 @@ if (arquivoBackup) {
         };
 
         leitor.readAsText(arquivo);
+        evento.target.value = "";
     });
 }
 
@@ -171,7 +172,10 @@ function exportarCSV() {
     const linhas = ordenados.map(item => {
         const dataBr = new Date(item.data).toLocaleDateString("pt-BR");
         const tipoTexto = item.tipo === "receita" ? "Receita" : "Despesa";
-        const statusTexto = item.status === "pago" ? "Pago" : "Pendente";
+        const statusTexto =
+            item.status === "pago"
+                ? (item.tipo === "receita" ? "Recebido" : "Pago")
+                : (item.tipo === "receita" ? "A receber" : "Pendente");
         const valorFormatado = Number(item.valor).toFixed(2).replace(".", ",");
 
         return [

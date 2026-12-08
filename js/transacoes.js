@@ -99,6 +99,7 @@ function renderizar() {
     let totalDespesas = 0;
     let totalReceitas = 0;
     let totalPendente = 0;
+    let totalAReceber = 0;
 
     if (filtroMes.value) {
         dados = dados.filter(item => {
@@ -140,6 +141,9 @@ function renderizar() {
     dados.forEach(item => {
         if (item.tipo === "receita") {
             totalReceitas += Number(item.valor);
+            if (item.status === "pendente") {
+                totalAReceber += Number(item.valor);
+            }
         }
 
         if (item.tipo === "despesa") {
@@ -173,6 +177,16 @@ function renderizar() {
     saldoMes.innerHTML = `📊 Saldo: R$ ${moeda(saldoCalculado)}`;
     saldoMes.classList.toggle("saldoNegativo", saldoCalculado < 0);
     totalPendenteMes.innerHTML = `⚠️ Pendente: R$ ${moeda(totalPendente)}`;
+    
+    const totalAReceberMes = document.getElementById("totalAReceberMes");
+    if (totalAReceberMes) {
+        if (totalAReceber > 0) {
+            totalAReceberMes.style.display = "block";
+            totalAReceberMes.innerHTML = `⏳ A receber: R$ ${moeda(totalAReceber)}`;
+        } else {
+            totalAReceberMes.style.display = "none";
+        }
+    }
 
     const resumoFiltroLista = document.getElementById("resumoFiltroLista");
     if (resumoFiltroLista) {
@@ -222,11 +236,16 @@ function renderizar() {
 
         lista.appendChild(div);
     });
-}
 
-function criarTransacao(item) {
+}function criarTransacao(item) {
     const div = document.createElement("div");
     div.className = "transacao";
+
+    const ehReceita = item.tipo === "receita";
+    const textoStatus =
+        item.status === "pago"
+            ? (ehReceita ? "Recebido" : "Pago")
+            : (ehReceita ? "Receber" : "Pagar");
 
     div.innerHTML = `
         <div class="linha linhaPrincipal">
@@ -263,7 +282,7 @@ function criarTransacao(item) {
                 onclick="alterarStatus('${item.id}')"
                 class="${item.status === "pago" ? "btnPago" : "btnPagar"}"
             >
-                ${item.status === "pago" ? "Pago" : "Pagar"}
+                ${textoStatus}
             </button>
 
             <button

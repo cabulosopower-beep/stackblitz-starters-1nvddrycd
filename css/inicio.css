@@ -1978,3 +1978,153 @@ body.dark .textoAjuda,
 body.dark .listaPassosAjuda {
   color: #cbd5e1;
 }
+
+/* ==========================================================
+   BOTÃO VOLTAR PADRONIZADO E MODERNO
+========================================================== */
+
+#telaDetalheMeta .btnVoltarMeta,
+#telaCategorias .btnVoltarMeta,
+#telaFormasPagamento .btnVoltarMeta,
+#telaAjuda .btnVoltarMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+#telaDetalheMeta .btnVoltarMeta:hover,
+#telaCategorias .btnVoltarMeta:hover,
+#telaFormasPagamento .btnVoltarMeta:hover,
+#telaAjuda .btnVoltarMeta:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563eb;
+  transform: translateX(-2px);
+}
+
+#telaDetalheMeta .btnVoltarMeta:active,
+#telaCategorias .btnVoltarMeta:active,
+#telaFormasPagamento .btnVoltarMeta:active,
+#telaAjuda .btnVoltarMeta:active {
+  transform: scale(0.97);
+}
+
+body.dark #telaDetalheMeta .btnVoltarMeta,
+body.dark #telaCategorias .btnVoltarMeta,
+body.dark #telaFormasPagamento .btnVoltarMeta,
+body.dark #telaAjuda .btnVoltarMeta {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+body.dark #telaDetalheMeta .btnVoltarMeta:hover,
+body.dark #telaCategorias .btnVoltarMeta:hover,
+body.dark #telaFormasPagamento .btnVoltarMeta:hover,
+body.dark #telaAjuda .btnVoltarMeta:hover {
+  background: #263449;
+  border-color: #3b82f6;
+  color: #60a5fa;
+}
+
+/* ==========================================================
+   AJUSTE DO TÍTULO NO TOPO (1 LINHA NO CELULAR)
+========================================================== */
+
+.topoApp h1 {
+  font-size: 24px;
+}
+
+@media (max-width: 480px) {
+  .topoApp h1 {
+    font-size: 19px;
+  }
+}
+
+/* ==========================================================
+   TOTAL DAS METAS E EDITAR META
+========================================================== */
+
+.resumoTotalMetas {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.resumoTotalMetas:empty {
+  display: none;
+}
+
+body.dark .resumoTotalMetas {
+  background: #052e16;
+  border-color: #166534;
+  color: #86efac;
+}
+
+body.valoresOcultos .resumoTotalMetas strong {
+  filter: blur(6px);
+  user-select: none;
+}
+
+#telaDetalheMeta .btnEditarMeta {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#telaDetalheMeta .btnEditarMeta:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+
+body.dark #telaDetalheMeta .btnEditarMeta {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+body.dark #telaDetalheMeta .btnEditarMeta:hover {
+  background: #263449;
+  border-color: #3b82f6;
+  color: #60a5fa;
+}
+
+/* ==========================================================
+   CARTÃO A RECEBER (RECEITAS PENDENTES)
+========================================================== */
+
+#telaInicio .inicioAReceber,
+#telaResumo .resumoAReceber {
+  --cor-cartao: #0891b2;
+}
+
+body.valoresOcultos #aReceberInicio {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 0.2s ease;
+}

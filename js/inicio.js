@@ -33,6 +33,7 @@ function atualizarInicio() {
     let receitas = 0;
     let despesas = 0;
     let pendentes = 0;
+    let aReceber = 0;
     let quantidadeMes = 0;
     let receitasAnterior = 0;
     let despesasAnterior = 0;
@@ -74,6 +75,9 @@ function atualizarInicio() {
 
             if (item.tipo === "receita") {
                 receitas += Number(item.valor);
+                if (item.status === "pendente") {
+                    aReceber += Number(item.valor);
+                }
             }
             if (item.tipo === "despesa") {
                 despesas += Number(item.valor);
@@ -144,6 +148,16 @@ function atualizarInicio() {
     if (despesasInicio) despesasInicio.innerHTML = `💸 Despesas: R$ ${moeda(despesas)}`;
     if (pendenciasInicio) pendenciasInicio.innerHTML = `⚠️ Pendentes do mês: R$ ${moeda(pendentes)}`;
 
+    const aReceberInicio = document.getElementById("aReceberInicio");
+    if (aReceberInicio) {
+        if (aReceber > 0) {
+            aReceberInicio.style.display = "block";
+            aReceberInicio.innerHTML = `⏳ A receber no mês: R$ ${moeda(aReceber)}`;
+        } else {
+            aReceberInicio.style.display = "none";
+        }
+    }
+    
     atualizarResumoInteligente();
     verificarLembreteBackup();
 }
