@@ -2128,3 +2128,39 @@ body.valoresOcultos #aReceberInicio {
   user-select: none;
   transition: filter 0.2s ease;
 }
+
+/* ==========================================================
+   BOTÃO ZERAR DADOS EM CONFIGURAÇÕES
+========================================================== */
+
+#telaConfiguracoes .itemConfigPerigo {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+#telaConfiguracoes .itemConfigPerigo:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+#telaConfiguracoes .itemConfigPerigo span:last-child,
+#telaConfiguracoes .itemConfigPerigo:hover span:last-child {
+  color: #dc2626;
+}
+
+body.dark #telaConfiguracoes .itemConfigPerigo {
+  background: #3b171b;
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+body.dark #telaConfiguracoes .itemConfigPerigo:hover {
+  background: #4c1d24;
+  border-color: #b91c1c;
+}
+
+body.dark #telaConfiguracoes .itemConfigPerigo span:last-child,
+body.dark #telaConfiguracoes .itemConfigPerigo:hover span:last-child {
+  color: #f87171;
+}

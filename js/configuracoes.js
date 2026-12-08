@@ -683,3 +683,66 @@ async function excluirFormaPagamento(index) {
     atualizarInicio();
     renderizar();
 }
+
+/* --- ZERAR TODOS OS DADOS --- */
+async function zerarTodosOsDados() {
+    const opcao = await abrirModalOpcoes({
+        titulo: "🧹 Zerar dados do app",
+        texto: "Escolha o que você deseja apagar (o tema escuro será mantido):",
+        opcoes: [
+            {
+                valor: "movimentos",
+                texto: "🗑️ Apagar lançamentos, recorrências e metas"
+            },
+            {
+                valor: "tudo",
+                texto: "💥 Zerar tudo (voltar ao padrão de fábrica)",
+                perigo: true
+            }
+        ]
+    });
+
+    if (!opcao) return;
+
+    const textoConfirmacao =
+        opcao === "tudo"
+            ? "Isso vai apagar TODOS os lançamentos, recorrências, metas, categorias personalizadas e formas de pagamento.\n\nEssa ação não pode ser desfeita!"
+            : "Isso vai apagar todos os seus lançamentos, recorrências e metas.\n\nSuas categorias e formas de pagamento personalizadas serão mantidas. Essa ação não pode ser desfeita!";
+
+    const confirmar = await abrirModalConfirmacao({
+        titulo: "⚠️ Tem certeza absoluta?",
+        texto: textoConfirmacao,
+        textoConfirmar: "Sim, apagar",
+        perigo: true
+    });
+
+    if (!confirmar) return;
+
+    localStorage.removeItem(STORAGE);
+    localStorage.removeItem(STORAGE_RECORRENTES);
+    localStorage.removeItem(STORAGE_METAS);
+    localStorage.removeItem("ultimo_backup_controle");
+
+    if (opcao === "tudo") {
+        localStorage.removeItem(STORAGE_CATEGORIAS);
+        localStorage.removeItem(STORAGE_FORMAS_PAGAMENTO);
+    }
+
+    metaAtualId = null;
+    if (typeof limparFormulario === "function") limparFormulario();
+
+    atualizarCategoriasLancamento();
+    atualizarFormasPagamentoLancamento();
+    renderizarCategorias();
+    renderizarFormasPagamento();
+    renderizarMetas();
+    atualizarInicio();
+    renderizar();
+
+    await abrirModalAviso(
+        opcao === "tudo"
+            ? "Todos os dados foram zerados e o app voltou ao padrão inicial!"
+            : "Lançamentos, recorrências e metas foram apagados com sucesso!",
+        "✅ Dados zerados"
+    );
+}
