@@ -171,10 +171,10 @@ function renderizar() {
 
     lista.innerHTML = "";
 
-    totalDespesasMes.innerHTML = `💸 Total de despesas: R$ ${moeda(totalDespesas)}`;
-    totalReceitasMes.innerHTML = `💰 Total de receitas: R$ ${moeda(totalReceitas)}`;
+    totalDespesasMes.innerHTML = `R$ ${moeda(totalDespesas)}`;
+    totalReceitasMes.innerHTML = `R$ ${moeda(totalReceitas)}`;
     const saldoCalculado = totalReceitas - totalDespesas;
-    saldoMes.innerHTML = `📊 Saldo: R$ ${moeda(saldoCalculado)}`;
+    saldoMes.innerHTML = `R$ ${moeda(saldoCalculado)}`;
     saldoMes.classList.toggle("saldoNegativo", saldoCalculado < 0);
     totalPendenteMes.innerHTML = `⚠️ Pendente: R$ ${moeda(totalPendente)}`;
     
@@ -227,21 +227,17 @@ function renderizar() {
 
     dados.forEach(item => {
         const div = criarTransacao(item);
-
-        if (item.status === "pago") {
-            div.style.borderLeft = "5px solid #43a047";
-        } else {
-            div.style.borderLeft = "5px solid #fbc02d";
-        }
-
         lista.appendChild(div);
     });
+}
 
-}function criarTransacao(item) {
+function criarTransacao(item) {
     const div = document.createElement("div");
     div.className = "transacao";
 
     const ehReceita = item.tipo === "receita";
+    const sinal = ehReceita ? "+" : "-";
+    const iconeStatus = item.status === "pago" ? "✓ " : "";
     const textoStatus =
         item.status === "pago"
             ? (ehReceita ? "Recebido" : "Pago")
@@ -257,18 +253,54 @@ function renderizar() {
                         : ""
                 }
             </div>
+
             <div class="${
-                item.tipo === "receita" ? "valorReceita" : "valorDespesa"
+                ehReceita ? "valorReceita" : "valorDespesa"
             } valorTransacao">
-                R$ ${moeda(item.valor)}
+                ${sinal} R$ ${moeda(item.valor)}
             </div>
         </div>
 
-        <div class="info">
-            ${item.categoria ? item.categoria : ""}
-            ${item.formaPagamento ? (item.categoria ? " | " : "") + item.formaPagamento : ""}
-            ${item.categoria || item.formaPagamento ? " | " : ""}
-            ${new Date(item.data).toLocaleDateString("pt-BR")}
+        <div class="transacaoSublinha">
+            <div class="info infoTransacao">
+                ${item.categoria ? item.categoria : ""}
+                ${item.formaPagamento ? (item.categoria ? " • " : "") + item.formaPagamento : ""}
+                ${item.categoria || item.formaPagamento ? " • " : ""}
+                ${new Date(item.data).toLocaleDateString("pt-BR")}
+            </div>
+
+            <div class="transacaoAcoesDireita">
+                <button
+                    type="button"
+                    onclick="alterarStatus('${item.id}')"
+                    class="${item.status === "pago" ? "btnPago" : "btnPagar"} btnStatusCompacto"
+                >
+                    ${iconeStatus}${textoStatus}
+                </button>
+
+                <div class="acoesTransacao">
+                    <button
+                        type="button"
+                        class="btnMenu"
+                        onclick="toggleMenu('${item.id}')"
+                        aria-label="Mais opções"
+                    >
+                        ⋮
+                    </button>
+
+                    <div class="menuAcoes" id="menu-${item.id}">
+                        <button type="button" onclick="editarRegistro('${item.id}')">
+                            ✏️ Editar
+                        </button>
+                        <button type="button" onclick="duplicarRegistro('${item.id}')">
+                            📋 Duplicar
+                        </button>
+                        <button type="button" onclick="excluirRegistro('${item.id}')">
+                            🗑️ Excluir
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         ${
@@ -276,34 +308,6 @@ function renderizar() {
                 ? `<div class="info observacaoCompacta" onclick="verObservacao('${item.id}')" title="Clique para ver completa">📝 ${item.observacao}</div>`
                 : ""
         }
-
-        <div class="acoesTransacao">
-            <button
-                onclick="alterarStatus('${item.id}')"
-                class="${item.status === "pago" ? "btnPago" : "btnPagar"}"
-            >
-                ${textoStatus}
-            </button>
-
-            <button
-                class="btnMenu"
-                onclick="toggleMenu('${item.id}')"
-            >
-                ⋮
-            </button>
-
-            <div class="menuAcoes" id="menu-${item.id}">
-                <button onclick="editarRegistro('${item.id}')">
-                    ✏️ Editar
-                </button>
-                <button onclick="duplicarRegistro('${item.id}')">
-                    📋 Duplicar
-                </button>
-                <button onclick="excluirRegistro('${item.id}')">
-                    🗑️ Excluir
-                </button>
-            </div>
-        </div>
     `;
 
     return div;

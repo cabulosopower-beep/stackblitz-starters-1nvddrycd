@@ -77,7 +77,7 @@ if (botaoBackup) {
         const link = document.createElement("a");
 
         link.href = url;
-        link.download = "backup_controle_financeiro.json";
+        link.download = `backup_controle_financeiro_${dataHojeLocal()}.json`;
         link.click();
 
         URL.revokeObjectURL(url);
@@ -140,12 +140,52 @@ if (arquivoBackup) {
 }
 
 /* --- EXPORTAR PLANILHA (CSV) --- */
-function exportarCSV() {
+/* --- EXPORTAR PLANILHA (CSV) --- */
+async function exportarCSV() {
     const dados = carregarDados();
 
     if (!dados.length) {
         abrirModalAviso("Não há lançamentos para exportar ainda.");
         return;
+    }
+
+    const mesAlvo =
+        (filtroMes && filtroMes.value) ||
+        mesInicioAtual ||
+        dataHojeLocal().slice(0, 7);
+
+    const [ano, mes] = mesAlvo.split("-").map(Number);
+    const nomeMesRaw = new Date(ano, mes - 1, 1).toLocaleDateString("pt-BR", {
+        month: "long",
+        year: "numeric"
+    });
+    const nomeMes = nomeMesRaw.charAt(0).toUpperCase() + nomeMesRaw.slice(1);
+
+    const opcao = await abrirModalOpcoes({
+        titulo: "📊 Exportar Planilha (CSV)",
+        texto: "Qual período você deseja exportar?",
+        opcoes: [
+            { valor: "mes", texto: `📅 Somente ${nomeMes}` },
+            { valor: "todos", texto: "📋 Todos os lançamentos" }
+        ]
+    });
+
+    if (!opcao) return;
+
+    let dadosExportar = dados;
+
+    if (opcao === "mes") {
+        dadosExportar = dados.filter(item => {
+            const data = new Date(item.data);
+            const itemAno = data.getFullYear();
+            const itemMes = String(data.getMonth() + 1).padStart(2, "0");
+            return `${itemAno}-${itemMes}` === mesAlvo;
+        });
+
+        if (!dadosExportar.length) {
+            abrirModalAviso(`Não há lançamentos em ${nomeMes} para exportar.`);
+            return;
+        }
     }
 
     const escaparCSV = (texto) => {
@@ -165,7 +205,7 @@ function exportarCSV() {
         "Observação"
     ].join(";");
 
-    const ordenados = [...dados].sort(
+    const ordenados = [...dadosExportar].sort(
         (a, b) => new Date(b.data) - new Date(a.data)
     );
 
@@ -196,8 +236,10 @@ function exportarCSV() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
 
+    const sufixoArquivo = opcao === "mes" ? mesAlvo : dataHojeLocal();
+
     link.href = url;
-    link.download = `controle_financeiro_${dataHojeLocal()}.csv`;
+    link.download = `controle_financeiro_${sufixoArquivo}.csv`;
     link.click();
 
     URL.revokeObjectURL(url);

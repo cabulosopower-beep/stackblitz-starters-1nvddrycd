@@ -141,18 +141,18 @@ function atualizarInicio() {
     const saldo = receitas - despesas;
 
     if (saldoInicio) {
-        saldoInicio.innerHTML = `📊 Saldo do mês: R$ ${moeda(saldo)}`;
+        saldoInicio.innerHTML = `R$ ${moeda(saldo)}`;
         saldoInicio.classList.toggle("saldoNegativo", saldo < 0);
     }
-    if (receitasInicio) receitasInicio.innerHTML = `💰 Receitas: R$ ${moeda(receitas)}`;
-    if (despesasInicio) despesasInicio.innerHTML = `💸 Despesas: R$ ${moeda(despesas)}`;
-    if (pendenciasInicio) pendenciasInicio.innerHTML = `⚠️ Pendentes do mês: R$ ${moeda(pendentes)}`;
+    if (receitasInicio) receitasInicio.innerHTML = `R$ ${moeda(receitas)}`;
+    if (despesasInicio) despesasInicio.innerHTML = `R$ ${moeda(despesas)}`;
+    if (pendenciasInicio) pendenciasInicio.innerHTML = `⚠️ Pendentes: R$ ${moeda(pendentes)}`;
 
     const aReceberInicio = document.getElementById("aReceberInicio");
     if (aReceberInicio) {
         if (aReceber > 0) {
-            aReceberInicio.style.display = "block";
-            aReceberInicio.innerHTML = `⏳ A receber no mês: R$ ${moeda(aReceber)}`;
+            aReceberInicio.style.display = "inline-flex";
+            aReceberInicio.innerHTML = `⏳ A receber: R$ ${moeda(aReceber)}`;
         } else {
             aReceberInicio.style.display = "none";
         }
