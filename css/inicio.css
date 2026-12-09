@@ -2819,3 +2819,46 @@ body.dark #telaResumo #lista .btnPago {
   background: #052e16;
   color: #86efac;
 }
+
+/* ==========================================================
+   ÍCONE DA CATEGORIA NAS TRANSAÇÕES
+========================================================== */
+
+.transacaoComIcone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.transacaoIcone {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.transacaoIcone.receita {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.transacaoConteudo {
+  flex: 1;
+  min-width: 0;
+}
+
+body.dark .transacaoIcone {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark .transacaoIcone.receita {
+  background: #052e16;
+  border-color: #166534;
+}

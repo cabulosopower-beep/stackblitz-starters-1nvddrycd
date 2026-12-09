@@ -243,71 +243,86 @@ function criarTransacao(item) {
             ? (ehReceita ? "Recebido" : "Pago")
             : (ehReceita ? "Receber" : "Pagar");
 
+    const categorias = carregarCategorias();
+    const catEncontrada = categorias.find(c => c.nome === item.categoria);
+    const iconeCategoria =
+        catEncontrada && catEncontrada.icone
+            ? catEncontrada.icone
+            : (ehReceita ? "💰" : "💸");
+
     div.innerHTML = `
-        <div class="linha linhaPrincipal">
-            <div class="titulo tituloTransacao">
-                <span class="descricaoTransacao">${item.descricao}</span>
+        <div class="transacaoComIcone">
+            <div class="transacaoIcone ${ehReceita ? "receita" : "despesa"}">
+                ${iconeCategoria}
+            </div>
+
+            <div class="transacaoConteudo">
+                <div class="linha linhaPrincipal">
+                    <div class="titulo tituloTransacao">
+                        <span class="descricaoTransacao">${item.descricao}</span>
+                        ${
+                            item.parcela
+                                ? `<span class="parcelaTitulo">${item.parcela}</span>`
+                                : ""
+                        }
+                    </div>
+
+                    <div class="${
+                        ehReceita ? "valorReceita" : "valorDespesa"
+                    } valorTransacao">
+                        ${sinal} R$ ${moeda(item.valor)}
+                    </div>
+                </div>
+
+                <div class="transacaoSublinha">
+                    <div class="info infoTransacao">
+                        ${item.categoria ? item.categoria : ""}
+                        ${item.formaPagamento ? (item.categoria ? " • " : "") + item.formaPagamento : ""}
+                        ${item.categoria || item.formaPagamento ? " • " : ""}
+                        ${new Date(item.data).toLocaleDateString("pt-BR")}
+                    </div>
+
+                    <div class="transacaoAcoesDireita">
+                        <button
+                            type="button"
+                            onclick="alterarStatus('${item.id}')"
+                            class="${item.status === "pago" ? "btnPago" : "btnPagar"} btnStatusCompacto"
+                        >
+                            ${iconeStatus}${textoStatus}
+                        </button>
+
+                        <div class="acoesTransacao">
+                            <button
+                                type="button"
+                                class="btnMenu"
+                                onclick="toggleMenu('${item.id}')"
+                                aria-label="Mais opções"
+                            >
+                                ⋮
+                            </button>
+
+                            <div class="menuAcoes" id="menu-${item.id}">
+                                <button type="button" onclick="editarRegistro('${item.id}')">
+                                    ✏️ Editar
+                                </button>
+                                <button type="button" onclick="duplicarRegistro('${item.id}')">
+                                    📋 Duplicar
+                                </button>
+                                <button type="button" onclick="excluirRegistro('${item.id}')">
+                                    🗑️ Excluir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 ${
-                    item.parcela
-                        ? `<span class="parcelaTitulo">${item.parcela}</span>`
+                    item.observacao && item.observacao.trim() !== ""
+                        ? `<div class="info observacaoCompacta" onclick="verObservacao('${item.id}')" title="Clique para ver completa">📝 ${item.observacao}</div>`
                         : ""
                 }
             </div>
-
-            <div class="${
-                ehReceita ? "valorReceita" : "valorDespesa"
-            } valorTransacao">
-                ${sinal} R$ ${moeda(item.valor)}
-            </div>
         </div>
-
-        <div class="transacaoSublinha">
-            <div class="info infoTransacao">
-                ${item.categoria ? item.categoria : ""}
-                ${item.formaPagamento ? (item.categoria ? " • " : "") + item.formaPagamento : ""}
-                ${item.categoria || item.formaPagamento ? " • " : ""}
-                ${new Date(item.data).toLocaleDateString("pt-BR")}
-            </div>
-
-            <div class="transacaoAcoesDireita">
-                <button
-                    type="button"
-                    onclick="alterarStatus('${item.id}')"
-                    class="${item.status === "pago" ? "btnPago" : "btnPagar"} btnStatusCompacto"
-                >
-                    ${iconeStatus}${textoStatus}
-                </button>
-
-                <div class="acoesTransacao">
-                    <button
-                        type="button"
-                        class="btnMenu"
-                        onclick="toggleMenu('${item.id}')"
-                        aria-label="Mais opções"
-                    >
-                        ⋮
-                    </button>
-
-                    <div class="menuAcoes" id="menu-${item.id}">
-                        <button type="button" onclick="editarRegistro('${item.id}')">
-                            ✏️ Editar
-                        </button>
-                        <button type="button" onclick="duplicarRegistro('${item.id}')">
-                            📋 Duplicar
-                        </button>
-                        <button type="button" onclick="excluirRegistro('${item.id}')">
-                            🗑️ Excluir
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        ${
-            item.observacao && item.observacao.trim() !== ""
-                ? `<div class="info observacaoCompacta" onclick="verObservacao('${item.id}')" title="Clique para ver completa">📝 ${item.observacao}</div>`
-                : ""
-        }
     `;
 
     return div;
