@@ -764,6 +764,65 @@
 
 </div>
 
+<!-- MODAL DE EDIÇÃO RÁPIDA (TRANSAÇÕES) -->
+
+<div id="modalEdicao" class="modalEdicaoOverlay">
+  <div class="caixaModalEdicao">
+    <button type="button" class="fecharInfoResumo" onclick="fecharModalEdicao()">×</button>
+
+    <h3 id="tituloModalEdicao">✏️ Editar lançamento</h3>
+
+    <form id="formEdicao">
+      <div class="modalCampo">
+        <label for="editDescricao">Descrição</label>
+        <input type="text" id="editDescricao" maxlength="50" required />
+      </div>
+
+      <div class="modalEdicaoDuplo">
+        <div class="modalCampo">
+          <label for="editValor">Valor (R$)</label>
+          <input type="text" id="editValor" inputmode="decimal" required />
+        </div>
+
+        <div class="modalCampo">
+          <label for="editData">Data</label>
+          <input type="date" id="editData" required />
+        </div>
+      </div>
+
+      <div class="modalEdicaoDuplo">
+        <div class="modalCampo">
+          <label for="editTipo">Tipo</label>
+          <select id="editTipo" required>
+            <option value="despesa">Despesa</option>
+            <option value="receita">Receita</option>
+          </select>
+        </div>
+
+        <div class="modalCampo">
+          <label for="editCategoria">Categoria</label>
+          <select id="editCategoria"></select>
+        </div>
+      </div>
+
+      <div class="modalCampo">
+        <label for="editFormaPagamento">Forma de pagamento</label>
+        <select id="editFormaPagamento"></select>
+      </div>
+
+      <div class="modalCampo">
+        <label for="editObservacao">Observação</label>
+        <input type="text" id="editObservacao" maxlength="100" />
+      </div>
+
+      <div class="modalBotoes">
+        <button type="button" class="modalBtnCancelar" onclick="fecharModalEdicao()">Cancelar</button>
+        <button type="submit" class="modalBtnConfirmar">Salvar alterações</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- MODAL PADRÃO DO APP -->
 
 <div id="modalApp" class="popupInfoResumo">

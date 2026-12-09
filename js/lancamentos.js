@@ -427,63 +427,240 @@ function criarParcelas({
     }
 }
 
+let idEdicaoModal = null;
+
+function preencherSelectsEdicao() {
+    const selectCat = document.getElementById("editCategoria");
+    const selectPag = document.getElementById("editFormaPagamento");
+
+    if (selectCat) {
+        const categorias = carregarCategorias();
+        selectCat.innerHTML = '<option value="">Sem categoria</option>';
+        categorias.forEach(cat => {
+            const opt = document.createElement("option");
+            opt.value = cat.nome;
+            opt.textContent = `${cat.icone ? cat.icone + " " : ""}${cat.nome}`;
+            selectCat.appendChild(opt);
+        });
+    }
+
+    if (selectPag) {
+        const formas = carregarFormasPagamento();
+        selectPag.innerHTML = '<option value="">Não informado</option>';
+        formas.forEach(forma => {
+            const opt = document.createElement("option");
+            opt.value = forma.nome;
+            opt.textContent = `${forma.icone ? forma.icone + " " : ""}${forma.nome}`;
+            selectPag.appendChild(opt);
+        });
+    }
+}
+
 function editarRegistro(id) {
     const dados = carregarDados();
     const registro = encontrarRegistro(dados, id);
     if (!registro) return;
 
-    inputDescricao.value = registro.descricao;
-    expressaoCalc = String(registro.valor).replace(".", ",");
-    inputValor.value = expressaoCalc;
-    atualizarTeclado();
+    document.querySelectorAll(".menuAcoes").forEach(menu => {
+        menu.classList.remove("aberto");
+    });
 
-    inputDataLancamento.value = registro.data.split("T")[0];
-    selectTipo.value = registro.tipo;
-    selectCategoria.value = registro.categoria;
-    inputObservacao.value = registro.observacao || "";
-    selectFormaPagamento.value = registro.formaPagamento || "";
+    preencherSelectsEdicao();
 
-    parcelado.disabled = true;
+    idEdicaoModal = id;
 
-    if (registro.recorrente) {
-        parcelado.value = "recorrente";
-        areaParcelas.style.display = "none";
-        inputParcelas.disabled = true;
-    } else if (registro.parcela) {
-        const partesParcela = registro.parcela.split("/");
-        const quantidadeParcelas = Number(partesParcela[1]);
-
-        parcelado.value = "sim";
-        areaParcelas.style.display = "block";
-        inputParcelas.value = quantidadeParcelas;
-        inputParcelas.disabled = true;
-    } else {
-        parcelado.value = "nao";
-        areaParcelas.style.display = "none";
-        inputParcelas.disabled = true;
+    const titulo = document.getElementById("tituloModalEdicao");
+    if (titulo) {
+        titulo.innerText = registro.parcela
+            ? `✏️ Editar parcela ${registro.parcela}`
+            : registro.recorrente
+                ? "✏️ Editar recorrência"
+                : "✏️ Editar lançamento";
     }
 
-    idEdicao = id;
-    document.querySelector(".btnSalvar").innerText = "Atualizar Registro";
+    document.getElementById("editDescricao").value = registro.descricao || "";
+    document.getElementById("editValor").value = moeda(registro.valor);
+    document.getElementById("editData").value = registro.data.split("T")[0];
+    document.getElementById("editTipo").value = registro.tipo || "despesa";
+    document.getElementById("editCategoria").value = registro.categoria || "";
+    document.getElementById("editFormaPagamento").value = registro.formaPagamento || "";
+    document.getElementById("editObservacao").value = registro.observacao || "";
 
-    const botaoCancelar = document.getElementById("btnCancelarEdicao");
-    if (botaoCancelar) {
-        botaoCancelar.style.display = "inline-block";
-    }
+    const modal = document.getElementById("modalEdicao");
+    if (modal) modal.style.display = "flex";
+}
 
-    const avisoEdicao = document.getElementById("avisoEdicao");
-    if (avisoEdicao) {
-        avisoEdicao.innerText = registro.parcela
-            ? `✏️ Editando: ${registro.descricao} — Parcela ${registro.parcela}`
-            : `✏️ Editando: ${registro.descricao}`;
-        avisoEdicao.style.display = "block";
-    }
+function fecharModalEdicao() {
+    const modal = document.getElementById("modalEdicao");
+    if (modal) modal.style.display = "none";
+    idEdicaoModal = null;
+}
 
-    mostrarTela("telaLancamentos");
+const modalEdicaoEl = document.getElementById("modalEdicao");
+if (modalEdicaoEl) {
+    modalEdicaoEl.addEventListener("click", (e) => {
+        if (e.target === modalEdicaoEl) fecharModalEdicao();
+    });
+}
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+const formEdicaoEl = document.getElementById("formEdicao");
+if (formEdicaoEl) {
+    formEdicaoEl.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+        if (!idEdicaoModal) return;
+
+        const descricao = document.getElementById("editDescricao").value.trim();
+        const valor = calcularExpressao(document.getElementById("editValor").value);
+
+        if (!descricao) {
+            abrirModalAviso("Digite uma descrição.");
+            return;
+        }
+
+        if (valor === null || valor <= 0) {
+            abrirModalAviso("Digite um valor válido.");
+            return;
+        }
+
+        const dataEscolhida = document.getElementById("editData").value;
+        const agora = dataEscolhida
+            ? new Date(dataEscolhida + "T12:00:00")
+            : new Date();
+
+        const tipo = document.getElementById("editTipo").value;
+        const categoria = document.getElementById("editCategoria").value;
+        const formaPagamento = document.getElementById("editFormaPagamento").value;
+        const observacao = document.getElementById("editObservacao").value.trim();
+
+        const dados = carregarDados();
+        const registro = encontrarRegistro(dados, idEdicaoModal);
+        if (!registro) return;
+
+        const grupoOriginal = registro.grupo;
+        const dataOriginal = new Date(registro.data);
+        const dataOriginalInput = registro.data.split("T")[0];
+        const dataFoiAlterada = dataEscolhida !== dataOriginalInput;
+
+        const parcelasGrupo = dados
+            .filter(item => item.grupo === grupoOriginal)
+            .sort((a, b) => new Date(a.data) - new Date(b.data));
+
+        let opcao;
+
+        if (registro.recorrente) {
+            opcao = await abrirModalOpcoes({
+                titulo: "✏️ Editar recorrência",
+                texto: "Este lançamento faz parte de uma recorrência. Como deseja aplicar a alteração?",
+                opcoes: [
+                    { valor: "1", texto: "1 - Editar somente este mês" },
+                    { valor: "2", texto: "2 - Editar este mês e os próximos" },
+                    { valor: "3", texto: "3 - Editar toda a recorrência" }
+                ]
+            });
+            if (!opcao) return;
+        } else if (registro.parcela) {
+            opcao = await abrirModalOpcoes({
+                titulo: "✏️ Editar parcelamento",
+                texto: "Como deseja aplicar a alteração?",
+                opcoes: [
+                    { valor: "1", texto: "1 - Editar somente esta parcela" },
+                    { valor: "2", texto: "2 - Editar esta e as futuras" },
+                    { valor: "3", texto: "3 - Editar todas as parcelas" }
+                ]
+            });
+            if (!opcao) return;
+        } else {
+            opcao = "esta";
+        }
+
+        function aplicarEdicaoModal(item, novaData, manterDataOriginal = false) {
+            item.descricao = descricao;
+            item.valor = valor;
+            item.tipo = tipo;
+            item.categoria = categoria;
+            item.formaPagamento = formaPagamento;
+            item.observacao = observacao;
+            if (!manterDataOriginal) {
+                item.data = novaData.toISOString();
+            }
+        }
+
+        if (registro.recorrente && opcao === "1") {
+            aplicarEdicaoModal(registro, agora, !dataFoiAlterada);
+        } else if (registro.recorrente && opcao === "2") {
+            aplicarEdicaoModal(registro, agora, !dataFoiAlterada);
+
+            const recorrencias = carregarRecorrencias();
+            const recorrencia = recorrencias.find(
+                item => String(item.id) === String(registro.recorrenciaId)
+            );
+
+            if (recorrencia) {
+                recorrencia.descricao = descricao;
+                recorrencia.valor = valor;
+                recorrencia.tipo = tipo;
+                recorrencia.categoria = categoria;
+                recorrencia.formaPagamento = formaPagamento;
+                recorrencia.observacao = observacao;
+                if (dataFoiAlterada) recorrencia.dia = agora.getDate();
+
+                salvarRecorrencias(recorrencias);
+
+                parcelasGrupo
+                    .filter(item => new Date(item.data) >= dataOriginal)
+                    .forEach(item => aplicarEdicaoModal(item, new Date(item.data), true));
+            }
+        } else if (registro.recorrente && opcao === "3") {
+            const recorrencias = carregarRecorrencias();
+            const recorrencia = recorrencias.find(
+                item => String(item.id) === String(registro.recorrenciaId)
+            );
+
+            if (recorrencia) {
+                recorrencia.descricao = descricao;
+                recorrencia.valor = valor;
+                recorrencia.tipo = tipo;
+                recorrencia.categoria = categoria;
+                recorrencia.formaPagamento = formaPagamento;
+                recorrencia.observacao = observacao;
+                if (dataFoiAlterada) recorrencia.dia = agora.getDate();
+
+                salvarRecorrencias(recorrencias);
+            }
+
+            parcelasGrupo.forEach(item => aplicarEdicaoModal(item, new Date(item.data), true));
+            aplicarEdicaoModal(registro, agora, !dataFoiAlterada);
+        } else if (opcao === "esta") {
+            aplicarEdicaoModal(registro, agora, !dataFoiAlterada);
+        } else if (opcao === "2") {
+            const indiceAtual = parcelasGrupo.findIndex(
+                item => String(item.id) === String(registro.id)
+            );
+            parcelasGrupo.slice(indiceAtual).forEach((item, indice) => {
+                if (!dataFoiAlterada) {
+                    aplicarEdicaoModal(item, new Date(item.data), true);
+                    return;
+                }
+                const novaData = new Date(agora);
+                novaData.setMonth(novaData.getMonth() + indice);
+                aplicarEdicaoModal(item, novaData);
+            });
+        } else if (opcao === "3") {
+            parcelasGrupo.forEach((item, indice) => {
+                if (!dataFoiAlterada) {
+                    aplicarEdicaoModal(item, new Date(item.data), true);
+                    return;
+                }
+                const novaData = new Date(agora);
+                novaData.setMonth(novaData.getMonth() + indice);
+                aplicarEdicaoModal(item, novaData);
+            });
+        }
+
+        salvarDados(dados);
+        fecharModalEdicao();
+        atualizarInicio();
+        renderizar();
     });
 }
 
