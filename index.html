@@ -3,7 +3,7 @@
   <head>
 
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#f57c00" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Financeiro" />
@@ -813,6 +813,22 @@
       <div class="modalCampo">
         <label for="editObservacao">Observação</label>
         <input type="text" id="editObservacao" maxlength="100" />
+      </div>
+ 
+      <div class="modalEdicaoDuplo">
+        <div class="modalCampo">
+          <label for="editRepeticao">Repetição</label>
+          <select id="editRepeticao">
+            <option value="nao">Não</option>
+            <option value="sim">Parcelado</option>
+            <option value="recorrente">Recorrente</option>
+          </select>
+        </div>
+
+        <div class="modalCampo" id="areaEditParcelas" style="display:none;">
+          <label for="editParcelas">Parcelas</label>
+          <input type="number" id="editParcelas" min="2" />
+        </div>
       </div>
 
       <div class="modalBotoes">

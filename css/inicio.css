@@ -2955,3 +2955,28 @@ body.dark #modalEdicao .modalCampo select {
     align-items: center;
   }
 }
+
+.modalEdicaoDuplo:has(#areaEditParcelas[style*="none"]) {
+  grid-template-columns: 1fr;
+}
+
+/* ==========================================================
+   TRAVAR ROLAGEM DO FUNDO COM POP-UP ABERTO
+========================================================== */
+
+html:has(#modalEdicao[style*="flex"]),
+html:has(#modalApp[style*="flex"]),
+html:has(#popupInfoResumo[style*="flex"]),
+body:has(#modalEdicao[style*="flex"]),
+body:has(#modalApp[style*="flex"]),
+body:has(#popupInfoResumo[style*="flex"]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.modalEdicaoOverlay,
+.popupInfoResumo,
+.caixaModalEdicao,
+.caixaModalApp {
+  overscroll-behavior: contain;
+}

@@ -81,6 +81,17 @@ function voltarPara(idPai) {
 }
 
 window.addEventListener("popstate", (evento) => {
+    if (typeof ignorarPopstateModal !== "undefined" && ignorarPopstateModal) {
+        ignorarPopstateModal = false;
+        return;
+    }
+
+    const modalEdicao = document.getElementById("modalEdicao");
+    if (modalEdicao && modalEdicao.style.display === "flex") {
+        fecharModalEdicao(true);
+        return;
+    }
+
     const estado = evento.state;
     if (estado && estado.tela) {
         nivelAtual = estado.nivel || 0;
