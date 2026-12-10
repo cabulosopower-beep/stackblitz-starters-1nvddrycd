@@ -1,4 +1,4 @@
-const CACHE_NAME = "controle-financeiro-v14";
+const CACHE_NAME = "controle-financeiro-v15";
 
 const arquivos = [
     "./",
